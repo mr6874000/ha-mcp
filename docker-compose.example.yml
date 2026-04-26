@@ -1,0 +1,36 @@
+# Example docker-compose.yml for Home Assistant MCP Server
+#
+# To use this:
+# 1. Copy this file to docker-compose.yml: cp docker-compose.example.yml docker-compose.yml
+# 2. Update HOMEASSISTANT_URL and HOMEASSISTANT_TOKEN with your values
+# 3. Run: docker compose up -d
+
+services:
+  ha-mcp:
+    # Option A: Use the pre-built image (recommended)
+    image: ghcr.io/homeassistant-ai/ha-mcp:latest
+
+    # Option B: Build locally (if you have the source code)
+    # build:
+    #   context: .
+    #   dockerfile: Dockerfile
+
+    container_name: ha-mcp-server
+    environment:
+      # Your Home Assistant instance URL
+      - HOMEASSISTANT_URL=http://YOUR_HA_IP:8123
+
+      # Your Long-Lived Access Token
+      # Get it from: Profile -> Long-Lived Access Tokens -> Create Token
+      - HOMEASSISTANT_TOKEN=YOUR_LONG_LIVED_ACCESS_TOKEN
+
+      # Optional: Set log level (DEBUG, INFO, WARNING, ERROR)
+      - LOG_LEVEL=INFO
+
+    ports:
+      - "8086:8086"
+
+    # Run in HTTP mode for standalone Docker usage
+    command: ha-mcp-web
+
+    restart: unless-stopped
